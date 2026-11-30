@@ -1,0 +1,130 @@
+﻿/* Reset margin y padding */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tipo de letra */
+body {
+    font-family: "Saira", sans-serif;
+}
+
+/* Navegacion */
+.navbar {
+    display: flex; /*Flex para la accesibilidad*/
+    justify-content: center; /*centralizar contenido*/
+    align-items: center;
+    background-color: #000000;
+    color: #A6A6AB;
+    padding: 15px 30px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+    .nav-links a {
+        color: #A6A6AB;
+        text-decoration: none;
+    }
+
+        .nav-links a:hover { /*Efecto hover para los links de la navegacion*/
+            color: #FFFFFF;
+        }
+
+/* Contenido principal */
+main {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: 1000px;
+}
+
+.intro {
+    margin-bottom: 8px;
+}
+
+section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    width: min(1500px, 90%); /* Ajuste de ancho maximo y minimo */
+    min-height: 700px;
+    margin: 120px auto;
+    padding: 32px;
+    border: none;
+    background-color: #FF9500;
+    color: #0D0D0D;
+    box-shadow: 0 0 20px 2px orange; /* Sombra para resaltar el contenido */
+    border-radius: 10px;
+}
+
+    section p {
+        line-height: 1.6;
+    }
+
+footer {
+    display: flex;
+    width: 100%;
+    background-color: black;
+    color: white;
+    justify-content: center;
+    align-items: center;
+    min-height: 260px; /* Ajuste de altura minima para el footer */
+}
+
+.footer1 {
+    padding: 20px;
+    text-align: center;
+}
+
+.imagen {
+    align-self: center;
+}
+
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+input {
+    border-radius: 5px;
+}
+
+fieldset {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+
+.cta-button {
+    padding: 15px 34px;
+    cursor: pointer;
+    background-color: darkcyan;
+    border-radius: 7px;
+}
+
+.nombre1 {
+    margin: 10px
+}
+
+.correo1 {
+    margin: 10px;
+}
+
+.select1 {
+    margin: 10px;
+}
+
+.errores {
+    color: red;
+}
+
+#enviado {
+    color: green;
+}

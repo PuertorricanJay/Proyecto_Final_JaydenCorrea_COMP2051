@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!--Meta tags para accesibilidad-->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Como cuidar tu bateria de telefono movil?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--Menu nav-->
+    <header>
+        <nav class="navbar" aria-label="Navegación principal">
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="sobrelacausa.html">Sobre la causa</a></li>
+                <li><a href="comoayudar.html">Como ayudar</a></li>
+                <li><a href="recursosnoticias.html">Recursos/noticias</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!--Contenido Principal-->
+    <main>
+        <section>
+            <h2 align="center">Puede llenar el formulario si desea obtener mas información sobre cuidado de bateria en su dispositivo.</h2>
+            <form id="formulario">
+                <fieldset>
+                    <legend>Formulario</legend>
+                    <div class="nombre1">
+                        <label for="nombre">Nombre:</label>
+                        <br />
+                        <input for="nombre" id="nombre" type="text" class="inputs" placeholder="Ingrese su nombre completo" />
+                    </div>
+                    <br />
+                    <p id="error1" class="errores"></p> <!--Parrafos escondidos para el javascript-->
+                    <div class="correo1">
+                        <label for="correo">Correo electronico:</label>
+                        <br />
+                        <input for="correo" id="correo" type="text" class="inputs" />
+                    </div>
+                    <br />
+                    <p id="error2" class="errores"></p>
+                    <br />
+                    <div class="select1">
+                        <label for="dispositivo">Seleccione su dispositivo:</label>
+                        <br />
+                        <br />
+                        <label><input type="radio" name="dispositivo" id="opcion1" value="1" required /> Iphone</label>
+                        <label><input type="radio" name="dispositivo" id="opcion2" value="2" /> Android</label>
+                        <label><input type="radio" name="dispositivo" id="opcion3" value="3" /> Laptops</label>
+                        <label><input type="radio" name="dispositivo" id="opcion4" value="4" /> Otro</label>
+                    </div>
+                    <br />
+                    <p id="error3" class="errores"></p>
+
+                </fieldset>
+                <br />
+                <div class="grid">
+                    <button class="cta-button" type="submit" id="enviar" onclick="return confirmSubmit()">Enviar</button> <!-- boton para el formulario, junto con la funcion del javascript-->
+                    <button class="cta-button" type="reset" id="reset" onclick="return confirmReset()">Resetear</button>
+                </div>
+                <br />
+                <p id="enviado"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p class="footer1">&copy; 2026 Universidad Interamericana Ponce Proyecto Final. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const formulario = document.getElementById("formulario"); //Declarando variables
+        const entrada = document.getElementById("nombre"); 
+        const error1 = document.getElementById("error1");
+        const entrada2 = document.getElementById("correo");
+        const error2 = document.getElementById("error2");
+        const errorselect = document.getElementById("error3");
+        const enviado = document.getElementById("enviado");
+        const boton = document.getElementById("enviar");
+
+        boton.addEventListener("click", function () { //funcion para validar el formulario, si no se llena el formulario correctamente, se mostrara un mensaje de error
+            const nombre = entrada.value.trim();
+            const correo = entrada2.value.trim();
+            const opcion = document.querySelector('input[name="dispositivo"]:checked')
+
+            let esValido = true;
+
+            if (nombre === "") {
+                error1.textContent = "*Escribe su nombre";
+            } else {
+                error1.textContent = ""
+            }
+            if (correo === "") {
+                error2.textContent = "*Escribe su correo electrónico";
+            } else {
+                error2.textContent = ""
+            }
+            if (!opcion) {
+                errorselect.textContent = "*Selecciona razón";
+                esValido = false;
+            } else {
+                errorselect.textContent = ""
+            }
+        })
+
+        boton.addEventListener("click", function () { //funcion para mostrar mensaje de registro completado si el formulario se llena correctamente
+            const nombre = entrada.value.trim();
+            const correo = entrada2.value.trim();
+            const opcion = document.querySelector('input[name="dispositivo"]:checked')
+            if (nombre !== "" && correo !== "" && opcion !== "") {
+                enviado.textContent = "¡Registro completado!";
+            } else {
+                enviado.textContent = ""
+            }
+
+        })
+
+        formulario.addEventListener("submit", function (event) { //funcion para evitar que el formulario se envie si no se llena correctamente
+            event.preventDefault();
+        })
+
+        function confirmReset() {
+            const confirmar = confirm("Aviso: Al presionar el botón de borrar se borrará todo lo entrado. ¿Continua?");
+            if (confirmar) {
+                error1.textContent = "";
+                error2.textContent = "";
+                errorselect.textContent = "";
+                enviado.textContent = "";
+
+            }
+            return confirmar;
+        }
+
+        function confirmSubmit() {
+            const nombre = entrada.value.trim();
+            const correo = entrada2.value.trim();
+            const opcion = document.querySelector('input[name="dispositivo"]:checked')
+            if (nombre !== "" && correo !== "" && opcion !== "") {
+                return confirm("Ya verificastes que hayas llenado todo. ¿Quieres someter?");
+            }
+            return true;
+        }
+    </script>
+
+</body>
+
+</html>
